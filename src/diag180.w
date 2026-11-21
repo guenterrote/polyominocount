@@ -1585,15 +1585,21 @@ We start by considering the first condition in isolation.
 
 @*2 Connecting the components to each other.
 
+From now on, we identify cells incident to the frontier line with
+their positions~$u$. This identifies a unique cell except when $u$ is
+at the kink. In this case, we refer to the frontier cell below the
+frontier line as the \emph{kink cell}.
+@^kink cell@>
 
 \begin{lemma}\label{shortest}
-  Let $u<u'$ be two frontier cells (identifying cells with their
-  positions).
+  Let $u<u'$ be two frontier cells.
+  %(identifying cells with their positions).
   The shortest way to connect them via additional cells uses $u'-u-1$ cells,
   with one exception:
 %
   If $u'$ is at % the lower end of
-  the kink,  $u'-u+1$ cells are required.
+  the kink,  $u'-u+1$ cells are required,
+  see \autoref{fig:gap2}.
 \end{lemma}
 \begin{proof}
   A path between $u$ and $u'$ changes the column
@@ -1646,7 +1652,7 @@ moving left.}
 
 
 
-Two frontier cells $u,u'$ with $u'\ge u+1$ and no frontier cells in
+Two frontier cells $u,u'$ with $u'\ge u+2$ and no frontier cells in
 the interval between them form
 a \emph{gap}. @^gap@>
 
@@ -1659,15 +1665,15 @@ a \emph{gap}. @^gap@>
 \begin{proof}
   Take any set $C^+$ of additional cells above the frontier line that, together with its mirror image
   $C^-$, makes $P$ connected.
-Now, ``project'' $C^+$ downwards, moving each cell to the highest cell
+Now, project $C^+$ downwards, moving each cell to the highest cell
 above the frontier line in the same column.
 % It is easy to see that
 The 
 resulting set of cells $C^+_0$ remains connected, and it
-remains adjacent to the same frontier cells as before. (It may pick up
-additional frontier cells that it touches.)
-Its size does not increase (but the projection may collapse several
-cells to one).
+remains adjacent to the same frontier cells as before. (It may touch %pick up
+additional frontier cells.) % that it touches.)
+The projection may collapse several
+cells to one, but the size does not increase.
 
 Now it is easy to see that a cell in the same column $u$ as a frontier
 cell can be omitted, because
@@ -1675,7 +1681,7 @@ any
 cells of $C^+_0$
  adjacent to $u$ are already connected via the frontier cell
 (except when $u$ is at the kink position, a case
-that we treat afterwards).
+that we treat below).
 After omitting those useless cells, each cell lies in the interval
 between consecutive frontier cells $u$ and $u'$.
 If the cells in such an interval do not form a path
@@ -1806,7 +1812,7 @@ In graph-theoretic terms, it
 is a \emph{cactus} (multi-)graph, a graph where every edge @^cactus@>
 belongs to at most one cycle.
 %its cycles are edge-disjoint, and
-A minimum spanning tree of $G$ is obtained by deleting the heaviest
+A minimum spanning tree of $G$ is obviously obtained by deleting the heaviest
 edge of each cycle.
 
 Recall from Section~\ref{sec:crossing} that the crossing components,
@@ -3199,6 +3205,8 @@ In a run with $N=42$, a quarter of the 30.6 million new keys were
 already in the table.  The bound was computed 22.9 million times, and 16.2 million
 states were created; the remaining 6.7 million keys were discarded, because
 they cannot be completed or because all weights were too large.
+(We don't store the bound when the key is discarded. Doing so might
+save some time for computing bounds again, at the expense of storage.)
 @<Add state |source_state| to the state |new_state|...@>=
                     uint8_t packed_key[MAX_BYTES_PER_KEY];
                     pack_and_check(&new_state, next->decided_position, packed_key);
